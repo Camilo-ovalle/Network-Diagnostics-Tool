@@ -1,86 +1,85 @@
-# 🛠️ Network Diagnostic Tool (https://nw-tool.netlify.app)
+# 🛠️ Network Diagnostic Tool
 
-**Network Diagnostic Tool** es una herramienta automatizada desarrollada en script CMD que permite ejecutar pruebas de red comunes para distintas campañas de forma rápida y organizada. Su objetivo es reducir los tiempos de diagnóstico en eventos críticos y estandarizar la recolección de información técnica.
+**Network Diagnostic Tool** is an automated CMD script that runs common network tests for different campaigns quickly and in an organized way. Its goal is to reduce diagnosis time during critical events and standardize the collection of technical network information.
 
-## 📌 Objetivo
+## 📌 Objective
 
-Desarrollar e implementar una herramienta de diagnóstico automatizado para reducir los tiempos de respuesta durante eventos críticos en múltiples campañas, facilitando la generación de registros técnicos de red.
-
----
-
-## 📁 Contenido del Repositorio
-
-- `Network Diagnostic Tool.bat`: script principal listo para ejecutar.
-- `README.md`: este documento.
-- `guia_de_uso.pdf` _(opcional)_: versión en PDF con instrucciones.
+Develop and implement an automated diagnostic tool to reduce response times during critical events across multiple campaigns, making it easier to generate technical network logs.
 
 ---
 
-## ⚙️ Requisitos del sistema
+## 📁 Repository Contents
 
-- Windows 10 o superior (compatible con Windows 11 24H2 / 25H2)
-- Acceso a CMD (no requiere permisos de administrador)
-- Conexión a red
+- `Network Diagnostic Tool.bat`: main script, ready to run.
+- `README.md`: this document.
 
 ---
 
-## 🚀 Uso de la herramienta
+## ⚙️ System Requirements
 
-1. **Ejecutar el script**
+- Windows 10 or later (compatible with Windows 11 24H2 / 25H2)
+- CMD access (no administrator privileges required)
+- Network connection
 
-   - Haz doble clic sobre `Network Diagnostic Tool.bat`.
+---
 
-2. **Seleccionar campaña**
+## 🚀 How to Use
 
-   - Elige una campaña del menú (por número).
-     ![git placeholder](/images/tool_menu_1.png)
+1. **Run the script**
 
-3. **Elegir destino**
+   - Double-click `Network Diagnostic Tool.bat`.
 
-   - Selecciona el sitio o herramienta que deseas diagnosticar.
-     ![git placeholder](/images/tool_menu_2.png)
+2. **Select a campaign**
 
-4. **Ejecutar diagnóstico**
+   - Choose a campaign from the menu by number.
+     ![menu screenshot](/images/tool_menu_1.png)
 
-   - El script ejecutará automáticamente los siguientes comandos:
+3. **Choose a destination**
+
+   - Select the site or tool you want to diagnose.
+     ![destination screenshot](/images/tool_menu_2.png)
+
+4. **Run diagnostics**
+
+   - The script will automatically run the following commands:
      - `ipconfig /all`
      - `ping [url]`
      - `tracert -h 15 [url]`
      - `nslookup [url]`
 
-5. **Resultados**
-   - Los resultados se guardarán automáticamente en un archivo `.txt` en el escritorio.
-   - Se mostrará la ruta exacta del archivo y se abrirá en el bloc de notas.
+5. **Results**
+   - Results are saved automatically to a `.txt` file on the Desktop.
+   - The exact file path is shown on screen and the file opens in Notepad.
 
 ---
 
-## 📂 Ejemplo de ubicación del log
+## 📂 Log File Location Example
 
-- **_C:\Users\usuario\Desktop\logs_google_com_\<fecha\>.txt_**
+- **_C:\Users\username\Desktop\logs_google_com_\<date\>.txt_**
 
-![git placeholder](/images/tool_patch.png)
+![log path screenshot](/images/tool_patch.png)
 
 ---
 
-## ✏️ Cómo agregar o quitar campañas
+## ✏️ How to Add or Remove Campaigns
 
-Toda la configuración de campañas y destinos vive en la sección **CONFIG** al inicio del archivo `Network Diagnostic Tool.bat`. Es la **única parte que necesitas editar**.
+All campaign and destination settings live in the **CONFIG** section at the top of `Network Diagnostic Tool.bat`. It is the **only part you need to edit**.
 
 ```bat
-set "CAMPAIGN_COUNT=7"          <- total de campañas (actualiza este número)
+set "CAMPAIGN_COUNT=7"          <- total number of campaigns (update this)
 
-set "CAMP_1_NAME=Campaign 1"    <- nombre que aparece en el menú
-set "CAMP_1_LINKS=google.com cloudflare.com"   <- URLs separadas por espacio
+set "CAMP_1_NAME=Campaign 1"    <- name shown in the main menu
+set "CAMP_1_LINKS=google.com cloudflare.com"   <- space-separated URLs
 ```
 
-**Agregar una campaña:**
-1. Copia un bloque `CAMP_<n>_NAME` / `CAMP_<n>_LINKS` existente.
-2. Cambia el número al siguiente disponible (p. ej. `CAMP_8_NAME`).
-3. Sube `CAMPAIGN_COUNT` en 1.
+**To add a campaign:**
+1. Copy an existing `CAMP_<n>_NAME` / `CAMP_<n>_LINKS` block.
+2. Change the number to the next available one (e.g. `CAMP_8_NAME`).
+3. Increase `CAMPAIGN_COUNT` by 1.
 
-**Quitar una campaña:**
-1. Borra el bloque correspondiente.
-2. Baja `CAMPAIGN_COUNT` en 1.
-3. Si quedaron huecos en la numeración, renumera los bloques restantes.
+**To remove a campaign:**
+1. Delete the corresponding block.
+2. Decrease `CAMPAIGN_COUNT` by 1.
+3. If there are gaps in the numbering, renumber the remaining blocks.
 
-Los menús del script se generan automáticamente a partir de estos valores; no es necesario modificar ninguna otra parte del archivo.
+The script menus are generated automatically from these values — no other part of the file needs to be modified.
